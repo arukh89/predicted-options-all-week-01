@@ -9,7 +9,8 @@ predicted.gg options race, sized for MPPM(gamma=10). One condor entry per
 NYSE session, short strikes ~1.1% out of the money with $10 wings,
 limit-priced off a Black–Scholes model fed by public spot/VIX, wings placed
 before shorts so a partial fill is never naked, and a hard daily max-loss
-budget ($2,000 default). Every race order is an option tagged
+budget ($2,000 default). Expiry breakevens are computed from the credit
+actually collected, so a breach is judged in dollars. Every race order is an option tagged
 `mf1.<commit8>.<n>`; the sandbox entrypoint only copies `PREDICTED.json`.
 
 ## Run it

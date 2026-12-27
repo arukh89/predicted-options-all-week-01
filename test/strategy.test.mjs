@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { bsPrice, occSymbol, condorStrikes, modelCondor, limitFor, sizeCondors } from '../node/strategy.mjs';
+import { bsPrice, occSymbol, condorStrikes, modelCondor, limitFor, sizeCondors, condorBreakevens } from '../node/strategy.mjs';
 
 test('bsPrice ATM 0DTE is positive and put-call parity holds', () => {
   const T = 6.5 / (252 * 6.5);
@@ -34,6 +34,12 @@ test('limitFor protects model edge and floors at 0.05', () => {
   assert.equal(limitFor({ side: 'sell', model: 1 }), '0.75');
   assert.equal(limitFor({ side: 'buy', model: 1 }), '1.40');
   assert.equal(limitFor({ side: 'buy', model: 0.001 }), '0.05');
+});
+
+test('condorBreakevens shift short strikes by collected credit', () => {
+  const be = condorBreakevens({ shortPut: 730, shortCall: 750 }, 66);
+  assert.ok(Math.abs(be.lower - 729.34) < 1e-9);
+  assert.ok(Math.abs(be.upper - 750.66) < 1e-9);
 });
 
 test('sizeCondors respects budget and cap', () => {

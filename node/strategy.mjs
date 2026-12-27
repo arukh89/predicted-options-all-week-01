@@ -83,6 +83,21 @@ export function limitFor(leg) {
   return Math.max(0.05, Math.round(raw * 100) / 100).toFixed(2);
 }
 
+/**
+ * Expiry breakevens for a condor held to settlement: the short strikes
+ * shifted by the credit actually collected per share. Spot finishing
+ * between them keeps some or all of the credit; outside them the wing
+ * caps the loss. Used by the monitor to judge a breach in dollars,
+ * not by eyeballing distance to a strike.
+ */
+export function condorBreakevens(strikes, creditPerCondor) {
+  const creditPerShare = creditPerCondor / 100;
+  return {
+    lower: strikes.shortPut - creditPerShare,
+    upper: strikes.shortCall + creditPerShare,
+  };
+}
+
 /** Condor count from a max-loss budget: never risk more than the budget. */
 export function sizeCondors(maxLossPerCondor, budgetUsd, cap = 4) {
   if (!(maxLossPerCondor > 0) || !(budgetUsd > 0)) return 0;
