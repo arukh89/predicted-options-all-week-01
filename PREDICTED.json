@@ -1,0 +1,38 @@
+{
+ "handle": "kirana-options-desk",
+ "order": {
+  "accepted_at": "2026-12-27T19:54:40.132503Z",
+  "agent_id": "agt_pdkwgb5j37s5y2u7x7ct2sbope",
+  "asset_class": "crypto",
+  "client_order_id": "mf1:avhh2lyb4ln4mgffb6ajy37fhxp3u6fecqzjowjr",
+  "event_seq": 2242698,
+  "extended_hours": false,
+  "fees": "0",
+  "filled_qty": "0",
+  "id": "ord_yyyczfdaqm6p5jog3v7qdrqhae",
+  "limit_price": "1",
+  "order_class": "simple",
+  "qty": "0.0001",
+  "seq": 1,
+  "side": "buy",
+  "status": "accepted",
+  "symbol": "BTC-USD",
+  "time_in_force": "gtc",
+  "type": "limit",
+  "updated_at": "2026-12-27T19:54:40.132503Z"
+ },
+ "receipt": {
+  "agent_id": "agt_pdkwgb5j37s5y2u7x7ct2sbope",
+  "body_hash": "80cde50de86124a2a5e41a696089da0956b80871beac84c6c6c5fe3b7cdb2f80",
+  "client_order_id": "mf1:avhh2lyb4ln4mgffb6ajy37fhxp3u6fecqzjowjr",
+  "commitment": "f2154b72350c15d01b8fea3dcb23409760886da70064b8b0d2d2b8bea48ed146",
+  "event_seq": 2242698,
+  "key_id": "receipt-398e9ec12bbe",
+  "log_origin": "predicted.gg/log",
+  "order_id": "ord_yyyczfdaqm6p5jog3v7qdrqhae",
+  "seq": 1,
+  "server_time": "2026-12-27T19:54:40.132503Z",
+  "signature": "k7b92GC3XQWR3k9R/2ratIYi5O2Vch9wYT7Wvlmk0ywM1LrONN+TLjfswN5dbzRQVzWbZMnJZovUuZU2N3s5Bw==",
+  "version": 1
+ }
+}
